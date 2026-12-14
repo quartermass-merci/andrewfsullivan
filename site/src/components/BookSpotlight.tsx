@@ -50,15 +50,6 @@ export default function BookSpotlight({
       </div>
 
       <div className="spot__text">
-        <p className="spot__kicker">
-          <span className="spot__rule" aria-hidden="true" />
-          <span>
-            {book.kind}
-            {book.year ? ` · ${book.year}` : ''}
-            {book.coAuthor ? ` · with ${book.coAuthor}` : ''}
-          </span>
-        </p>
-
         <h3 className="spot__title display">
           {theme.titleStyle === 'scrawl'
             ? book.displayTitle.split('').map((ch, i) => (
@@ -68,6 +59,13 @@ export default function BookSpotlight({
               ))
             : book.displayTitle}
         </h3>
+
+        {/* Plain facts under the title; no eyebrow above it */}
+        <p className="spot__facts">
+          {book.kind}
+          {book.year ? `, ${book.year}` : ''}
+          {book.coAuthor ? `, with ${book.coAuthor}` : ''}
+        </p>
 
         <p
           className="spot__blurb"

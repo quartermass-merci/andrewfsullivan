@@ -47,118 +47,18 @@
   padding-bottom: clamp(2rem, 5vh, 3.5rem);
 }
 
-.book__back {
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--bk-muted);
-  text-decoration: none;
-  margin-bottom: clamp(2rem, 5vh, 3.5rem);
-  transition: color 0.2s ease;
+/* Imprint line, set like the copyright page inside the book: one line of
+   the wordmark Didone at reading size, sentence case, plain punctuation.
+   No red rule, no lozenges, no tracked caps (PK, Dec 2026). */
+.book__imprint {
+  margin-top: clamp(1.1rem, 2.6vh, 1.6rem);
+  max-width: 48ch;
+  font-family: var(--font-wordmark);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--bk-ink) 80%, var(--bk-muted));
 }
-
-.book__back:hover,
-.book__back:focus-visible {
-  color: var(--bk-accent);
-}
-
-.book__back::before {
-  content: '←';
-  font-family: var(--font-body);
-}
-
-.book__title {
-  font-size: clamp(2.8rem, 9.5vw, 8rem);
-  color: var(--bk-ink);
-  white-space: pre-line;
-}
-
-/* Imprint line — a billed credit, not a dead row. The kind leads in accent off
-   a hard tick; the publication facts follow, punctuated by small accent
-   lozenges, the figures set in lining tabular numerals and brought up toward
-   ink so the year and ISBN actually register. */
-.book__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 0;
-  margin-top: clamp(1.25rem, 3vh, 2rem);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--bk-muted);
-}
-
-.book__meta-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--bk-accent);
-  letter-spacing: 0.26em;
-}
-
-.book__meta-kind::before {
-  content: '';
-  width: 1.5rem;
-  height: 2px;
-  background: var(--bk-accent);
-}
-
-.book--scrawl .book__meta-kind {
-  color: var(--bk-accent2);
-}
-
-.book--scrawl .book__meta-kind::before {
-  background: var(--bk-accent2);
-}
-
-.book__meta-item {
-  display: inline-flex;
-  align-items: baseline;
-}
-
-/* a small accent lozenge between every fact */
-.book__meta-item::before {
-  content: '';
-  width: 4px;
-  height: 4px;
-  margin: 0 0.95em;
-  align-self: center;
-  background: var(--bk-accent);
-  transform: rotate(45deg);
-  opacity: 0.85;
-}
-
-.book--scrawl .book__meta-item::before {
-  background: var(--bk-accent2);
-}
-
-.book__meta-num {
-  font-variant-numeric: tabular-nums lining;
-  letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--bk-ink) 78%, var(--bk-muted));
-}
-
-/* the ISBN number is a child of its item (the year is the item itself) — give
-   only the nested figure a gap, since inline-flex eats the literal space */
-.book__meta-item > .book__meta-num {
-  margin-left: 0.45em;
-}
-
-.book__meta strong {
-  color: var(--bk-accent);
-  font-weight: 700;
-}
-
-/* --- Title treatments, per cover ------------------------------- */
 
 /* The Marigold: stacked tower of words, magenta off-print, gold root rule */
 .book--stack .book__title {
@@ -316,16 +216,16 @@
   color: var(--bk-accent);
 }
 
-/* A small understated kicker shared by the honours + order blocks — gives each
-   stack a head so it stops reading as loose floating text. */
+/* Small heads for the honours and order blocks: an italic Didone line at
+   reading size, in ink. No tracked caps, no colon, no red (PK, Dec 2026). */
 .book__kicker {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.64rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--bk-muted);
-  margin-bottom: 0.95rem;
+  font-family: var(--font-wordmark);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  line-height: 1.2;
+  color: var(--bk-ink);
+  margin-bottom: 0.65rem;
 }
 
 /* Honours — an aligned ledger of recognition. Each prize on its own line, hung
@@ -344,28 +244,10 @@
   list-style: none;
 }
 
-/* The title carries the colour and a colon; the prizes themselves read white,
-   with no marker in front of them. */
-.book__honors-kicker {
-  color: var(--bk-accent);
-}
-
-.book__honors-kicker::after {
-  content: ':';
-  margin-left: -0.16em; /* hug the word against the label tracking */
-}
-
-.book--scrawl .book__honors-kicker {
-  color: var(--bk-accent2);
-}
-
+/* Each prize on its own line at reading size, as written */
 .book__honor {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--bk-ink);
 }
 
@@ -377,7 +259,7 @@
   margin-top: clamp(2rem, 5vh, 3rem);
   display: grid;
   gap: clamp(0.8rem, 2vh, 1.1rem);
-  border-top: 2px solid var(--bk-accent);
+  border-top: 1px solid color-mix(in srgb, var(--bk-ink) 18%, transparent);
   padding-top: clamp(1.25rem, 3vh, 1.75rem);
   max-width: 64ch;
 }
@@ -387,12 +269,7 @@
 }
 
 .book__order-kicker {
-  color: var(--bk-accent);
-  margin-bottom: 0.2rem;
-}
-
-.book--scrawl .book__order-kicker {
-  color: var(--bk-accent2);
+  margin-bottom: 0.1rem;
 }
 
 .book__order-line {
@@ -417,18 +294,17 @@
 }
 
 .book__order-label {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.66rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--bk-accent);
-  align-self: center;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--bk-muted);
   margin: 0;
 }
 
-.book--scrawl .book__order-label {
-  color: var(--bk-accent2);
+/* The ISBN moved here from under the title, beside the places to buy */
+.book__isbn {
+  font-size: 0.92rem;
+  color: var(--bk-muted);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .book__order-line a {
@@ -708,20 +584,22 @@
   transform: rotate(0deg) translateY(-6px);
 }
 
+/* Artist in the wordmark Didone, the medium in italic beneath */
 .book__art-strip figcaption {
-  margin-top: 0.7rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.64rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  margin-top: 0.8rem;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.35;
   color: var(--bk-muted);
 }
 
 .book__art-strip figcaption strong {
-  color: var(--bk-accent);
   display: block;
-  font-size: 0.72rem;
+  font-family: var(--font-wordmark);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.02rem;
+  color: var(--bk-ink);
 }
 
 /* Thumbnails are buttons — click to zoom */
@@ -772,19 +650,19 @@
 .lightbox__figure figcaption {
   margin-top: 0.8rem;
   text-align: center;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.66rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-style: italic;
+  font-size: 0.92rem;
   color: var(--bk-muted);
 }
 
 .lightbox__figure figcaption strong {
-  color: var(--bk-accent);
   display: block;
-  font-size: 0.78rem;
-  margin-bottom: 0.25rem;
+  font-family: var(--font-wordmark);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.08rem;
+  color: var(--bk-ink);
+  margin-bottom: 0.15rem;
 }
 
 .lightbox__close {
@@ -792,11 +670,9 @@
   top: 1rem;
   right: var(--gutter);
   z-index: 2;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--font-wordmark);
+  font-style: italic;
+  font-size: 1.12rem;
   color: var(--bk-ink);
   padding: 0.6rem 0.2rem;
 }
@@ -851,16 +727,6 @@
   width: 100%;
 }
 
-.book__teaser-caption {
-  margin-top: 0.9rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.66rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--bk-muted);
-}
-
 /* ----------------------------------------------------------------
    Next-book handoff
    ---------------------------------------------------------------- */
@@ -884,31 +750,10 @@
 
 .book__next-label {
   flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.66rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  font-family: var(--font-wordmark);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
   color: var(--bk-muted);
-}
-
-.book__next-label::after {
-  content: '';
-  width: clamp(1.4rem, 4vw, 3rem);
-  height: 2px;
-  margin-left: 0.85rem;
-  background: color-mix(in srgb, var(--bk-ink) 30%, transparent);
-  transition:
-    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.2s ease;
-}
-
-.book__next a:hover .book__next-label::after,
-.book__next a:focus-visible .book__next-label::after {
-  width: clamp(2.2rem, 6vw, 4.5rem);
-  background: var(--bk-accent);
 }
 
 .book__next-title {

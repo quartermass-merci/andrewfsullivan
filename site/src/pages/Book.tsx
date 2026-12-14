@@ -119,7 +119,7 @@ export default function Book() {
   ).current;
 
   useEffect(() => {
-    if (book) document.title = `${book.title} — Andrew F. Sullivan`;
+    if (book) document.title = `${book.title} · Andrew F. Sullivan`;
   }, [book]);
 
   // The banner loops slow — a breathing creep (0.375× = 25% slower again).
@@ -214,10 +214,6 @@ export default function Book() {
       <main>
         <div className="book__inner">
           <header className="book__head">
-            <Link className="book__back" to="/#books" viewTransition>
-              All books
-            </Link>
-
             <h1 className="book__title display">
               {theme.titleStyle === 'scrawl'
                 ? book.displayTitle.split('').map((ch, i) => (
@@ -228,22 +224,12 @@ export default function Book() {
                 : book.displayTitle}
             </h1>
 
-            <p className="book__meta">
-              <span className="book__meta-kind">{book.kind}</span>
-              {book.coAuthor && (
-                <span className="book__meta-item">
-                  with <strong>{book.coAuthor}</strong>
-                </span>
-              )}
-              <span className="book__meta-item">{book.publisher}</span>
-              {book.year && (
-                <span className="book__meta-item book__meta-num">{book.year}</span>
-              )}
-              {book.isbn && (
-                <span className="book__meta-item">
-                  ISBN <span className="book__meta-num">{book.isbn}</span>
-                </span>
-              )}
+            {/* Imprint line, set like the copyright page:
+                "Novel, with Nick Cutter. Saga Press / Gallery Books…" */}
+            <p className="book__imprint">
+              {book.kind}
+              {book.coAuthor ? `, with ${book.coAuthor}` : ''}. {book.publisher}
+              {book.year ? `, ${book.year}` : ''}.
             </p>
           </header>
 
@@ -311,6 +297,7 @@ export default function Book() {
                     </p>
                   );
                 })}
+                {book.isbn && <p className="book__isbn">ISBN {book.isbn}</p>}
               </Reveal>
             </div>
           </div>
@@ -355,7 +342,6 @@ export default function Book() {
                     preload="metadata"
                   />
                 </span>
-                <p className="book__teaser-caption">Teaser</p>
               </Reveal>
             </section>
           )}

@@ -176,31 +176,14 @@
   box-shadow: 12px 12px 0 var(--bk-accent, var(--red));
 }
 
-/* Text column */
-.spot__kicker {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.66rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+/* Text column: the title, then the plain facts beneath it in the wordmark
+   Didone. No eyebrow or red rule above the title (PK, Dec 2026). */
+.spot__facts {
+  margin-top: clamp(0.8rem, 2vh, 1.15rem);
+  font-family: var(--font-wordmark);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.4;
   color: var(--ink-dim);
-  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
-}
-
-.spot__rule {
-  width: 32px;
-  height: 2px;
-  flex: 0 0 auto;
-  background: var(--bk-accent, var(--red));
-  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.spot:hover .spot__rule,
-.spot:focus-visible .spot__rule {
-  width: 60px;
 }
 
 .spot__title {
@@ -225,16 +208,16 @@
   color: var(--bk-accent, var(--red));
 }
 
+/* The way in: an italic Didone cue at reading size, no tracked caps */
 .spot__enter {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  margin-top: clamp(1.4rem, 3vh, 2.2rem);
+  gap: 0.6rem;
+  margin-top: clamp(1.3rem, 3vh, 2rem);
   font-family: var(--font-wordmark);
+  font-style: italic;
   font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
   color: var(--bk-accent, var(--red));
 }
 
@@ -311,26 +294,22 @@
   box-shadow: none;
 }
 
-.spot--forthcoming:hover .spot__rule {
-  width: 32px;
-}
-
-/* Book facts under the jacket copy, set like the kicker */
+/* Book facts under the jacket copy, at reading size */
 .spot__meta {
   margin-top: clamp(1.2rem, 2.5vh, 1.6rem);
-  font-family: var(--font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 0.92rem;
   color: var(--ink-dim);
 }
 
-/* The pre-order link is the forthcoming spot's one real destination */
+/* The pre-order link: the forthcoming spot's one real destination, right
+   under the date line, underlined so it reads as a link */
 .spot__preorder {
+  margin-top: clamp(0.9rem, 2vh, 1.3rem);
+  margin-bottom: clamp(1.2rem, 2.6vh, 1.8rem);
   cursor: pointer;
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 0.35em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 .spot__preorder:hover .spot__enter-arrow,
@@ -369,11 +348,8 @@
 
 .bio__credit {
   margin-top: 0.7rem;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-style: italic;
+  font-size: 0.9rem;
   color: var(--ink-dim);
 }
 

@@ -55,22 +55,9 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="spot__text">
-                  <p className="spot__kicker">
-                    <span className="spot__rule" aria-hidden="true" />
-                    <span>
-                      {forthcoming.pubDate} · {forthcoming.publisher}
-                    </span>
-                  </p>
                   <h3 className="spot__title display">{forthcoming.title}</h3>
-                  {forthcoming.blurb.map((para) => (
-                    <p
-                      key={para.slice(0, 24)}
-                      className="spot__blurb"
-                      dangerouslySetInnerHTML={{ __html: italicsToHtml(para) }}
-                    />
-                  ))}
-                  <p className="spot__meta">
-                    {forthcoming.pages} pages · ISBN {forthcoming.isbn}
+                  <p className="spot__facts">
+                    {forthcoming.pubDate}. {forthcoming.publisher}.
                   </p>
                   <a
                     className="spot__enter spot__preorder"
@@ -83,6 +70,16 @@ export default function Home() {
                       →
                     </span>
                   </a>
+                  {forthcoming.blurb.map((para) => (
+                    <p
+                      key={para.slice(0, 24)}
+                      className="spot__blurb"
+                      dangerouslySetInnerHTML={{ __html: italicsToHtml(para) }}
+                    />
+                  ))}
+                  <p className="spot__meta">
+                    {forthcoming.pages} pages. ISBN {forthcoming.isbn}.
+                  </p>
                 </div>
               </div>
             </Reveal>
