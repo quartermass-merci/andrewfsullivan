@@ -47,6 +47,12 @@
   padding-bottom: clamp(2rem, 5vh, 3.5rem);
 }
 
+.book__title {
+  font-size: clamp(2.8rem, 9.5vw, 8rem);
+  color: var(--bk-ink);
+  white-space: pre-line;
+}
+
 /* Imprint line, set like the copyright page inside the book: one line of
    the wordmark Didone at reading size, sentence case, plain punctuation.
    No red rule, no lozenges, no tracked caps (PK, Dec 2026). */
