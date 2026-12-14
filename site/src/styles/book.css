@@ -531,11 +531,11 @@
    coloured off-print / under-glow too colourful and polished for the vibe.
    Colour lives in the cover bands, the drop caps and the title treatments. */
 
-/* The lead review does heavier lifting than the wall quotes: a true pull quote,
-   set larger and tighter, hung off an oversized accent quotation mark so it
-   reads as the page's loudest piece of testimony rather than one more clipping. */
+/* The lead review: a true pull quote, set large in the body face. Its
+   opening quotation mark hangs into the margin at text size, in ink, so the
+   words align. Source beneath in the wordmark Didone at reading size.
+   No oversized accent glyph, no dash, no tracked caps (PK, Dec 2026). */
 .book__press-feature {
-  position: relative;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: clamp(1.7rem, 4vw, 3.3rem);
@@ -543,29 +543,14 @@
   letter-spacing: -0.005em;
   max-width: 20ch;
   margin-bottom: clamp(2.5rem, 6vh, 4rem);
-  padding-top: clamp(2.4rem, 6vw, 4rem);
 }
 
-.book__press-feature::before {
-  content: '\201C';
-  position: absolute;
-  top: clamp(-0.6rem, -1vw, -1.2rem);
-  left: -0.06em;
-  font-family: var(--font-wordmark);
-  font-weight: 700;
-  font-size: clamp(4.5rem, 11vw, 9rem);
-  line-height: 1;
-  color: var(--bk-accent);
-  pointer-events: none;
-}
-
-.book--scrawl .book__press-feature::before {
-  color: var(--bk-accent2);
-}
-
-/* the <q> carries the text only — the oversized mark above is the quotation */
 .book__press-feature q {
-  quotes: none;
+  quotes: '\201C' '\201D';
+}
+
+.book__press-feature q::before {
+  margin-left: -0.4em;
 }
 
 .book__press-feature em {
@@ -575,13 +560,18 @@
 .book__press-feature cite {
   display: block;
   margin-top: 1rem;
+  font-family: var(--font-wordmark);
   font-style: normal;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.72rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--bk-accent);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--bk-ink);
+}
+
+.book__press-feature cite em {
+  font-style: normal;
+  color: inherit;
 }
 
 /* AWWE: the featured attribution sits in the jacket's hex banner */
@@ -589,7 +579,7 @@
   display: inline-block;
   background: var(--bk-accent);
   color: var(--bk-bg);
-  padding: 0.5em 1.6em;
+  padding: 0.45em 1.6em 0.5em;
   clip-path: polygon(
     0.9em 0%,
     calc(100% - 0.9em) 0%,
@@ -600,13 +590,10 @@
   );
 }
 
-.book--banner .book__press-feature cite em {
-  color: inherit;
-}
-
-/* Praise pages — the front-matter of a paperback, not a card grid.
-   No containers: an accent dash, the source in strong caps, the
-   quote beneath. Airy columns separated by hairline rules. */
+/* Praise pages, like the front matter of a paperback: the quote, then its
+   source beneath in the wordmark Didone, sentence case. No containers, no
+   dashes, no tracked caps, one quote size (PK, Dec 2026). Airy columns
+   separated by hairline rules. */
 .book__press-wall {
   columns: 1;
   column-gap: clamp(2.5rem, 5vw, 4.5rem);
@@ -630,54 +617,10 @@
   margin-bottom: clamp(2rem, 4.5vh, 3rem);
 }
 
-.press-note__source {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: var(--bk-ink);
-  margin-bottom: 0.55rem;
-}
-
-.press-note__dash {
-  color: var(--bk-accent);
-  margin-right: 0.5em;
-}
-
-.book--scrawl .press-note__dash {
-  color: var(--bk-accent2);
-}
-
-.press-note__source em {
-  color: inherit;
-  font-style: italic;
-}
-
-.press-note__role {
-  color: var(--bk-muted);
-  letter-spacing: 0.1em;
-  text-transform: none;
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-}
-
-.press-note__role em {
-  color: inherit;
-  font-style: italic;
-}
-
 .press-note__quote {
   font-size: 1.06rem;
   line-height: 1.6;
   max-width: 46ch;
-}
-
-/* A gentle print-run variance in size, like mixed clipping sources */
-.press-note:nth-child(4n + 2) .press-note__quote {
-  font-size: 1.16rem;
-  line-height: 1.52;
 }
 
 .press-note__quote em {
@@ -686,6 +629,37 @@
 
 .book--scrawl .press-note__quote em {
   color: var(--bk-accent2);
+}
+
+.press-note__source {
+  margin-top: 0.45rem;
+  font-family: var(--font-wordmark);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--bk-ink) 88%, var(--bk-muted));
+}
+
+.press-note__source em {
+  font-style: normal;
+  color: inherit;
+}
+
+/* The role after the name: muted italic in the body face */
+.press-note__role {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  color: var(--bk-muted);
+}
+
+/* a book title inside the italic role flips back to roman */
+.press-note__role em {
+  font-style: normal;
+  color: inherit;
 }
 
 /* ----------------------------------------------------------------

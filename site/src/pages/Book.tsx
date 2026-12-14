@@ -368,7 +368,7 @@ export default function Book() {
                   <Rich text={featured.text} />
                 </q>
                 <cite>
-                  — <Rich text={featured.source} />
+                  <Rich text={featured.source} />
                 </cite>
               </Reveal>
             )}
@@ -378,21 +378,18 @@ export default function Book() {
                 const id = parseSource(q2.source);
                 return (
                   <article className="press-note" key={q2.text.slice(0, 40)}>
+                    <blockquote className="press-note__quote">
+                      <Rich text={`“${q2.text}”`} />
+                    </blockquote>
                     <p className="press-note__source">
-                      <span className="press-note__dash" aria-hidden="true">
-                        —
-                      </span>
                       <Rich text={id.name} />
                       {id.role && (
                         <span className="press-note__role">
-                          {' · '}
+                          {', '}
                           <Rich text={id.role} />
                         </span>
                       )}
                     </p>
-                    <blockquote className="press-note__quote">
-                      <Rich text={`“${q2.text}”`} />
-                    </blockquote>
                   </article>
                 );
               })}
