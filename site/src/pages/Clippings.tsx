@@ -5,7 +5,7 @@ import EvidenceWall from '../components/EvidenceWall';
 
 export default function Clippings() {
   useEffect(() => {
-    document.title = 'Clippings — Andrew F. Sullivan';
+    document.title = 'Interviews and Podcasts | Andrew F. Sullivan';
   }, []);
 
   return (

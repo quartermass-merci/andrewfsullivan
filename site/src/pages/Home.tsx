@@ -8,7 +8,8 @@ import { books, forthcoming } from '../content/books';
 
 export default function Home() {
   useEffect(() => {
-    document.title = 'Andrew F. Sullivan';
+    document.title =
+      'Andrew F. Sullivan | Author of Earth Filled with Blood and The Marigold';
   }, []);
 
   return (

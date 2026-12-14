@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-**React build, single design direction.** The site lives in `site/` — React 19 + Vite + TypeScript + react-router, port 4321. The earlier Astro two-direction teaser (picker, /d1, /d2) was torn out on 2026-06-11 at PK's direction; do not resurrect it. Not pushed to GitHub or deployed yet — target is `quartermass-merci/andrewfsullivan` → Vercel. **Do not push or deploy without explicit instruction.**
+**React build, single design direction.** The site lives in `site/` — React 19 + Vite + TypeScript + react-router, port 4321. The earlier Astro two-direction teaser (picker, /d1, /d2) was torn out on 2026-06-11 at PK's direction; do not resurrect it. Live: `quartermass-merci/andrewfsullivan` on GitHub deploys to Vercel at www.andrewfsullivan.com (the bare domain redirects to www). **Do not push or deploy without explicit instruction.**
+
+**SEO (Dec 2026).** Indexing is on. `npm run build` also runs `vite build --ssr src/entry-server.tsx` and `scripts/prerender.mjs`, which writes one real HTML file per route (`index.html`, `books/<slug>.html`, `clippings.html`) with its own title, meta description, canonical, Open Graph/Twitter tags and schema.org JSON-LD (Person, Book, BreadcrumbList), plus `sitemap.xml` and `robots.txt`. Descriptions reuse existing copy only (bio, each book's `blurb`). `vercel.json` sets `cleanUrls`, redirects old Squarespace URLs (`/the-marigold` etc.) and keeps a catch-all rewrite as a fallback. When you add a route or a book, it must be added to the `routes` list in `prerender.mjs`. Keep each page's `document.title` in step with the prerendered `<title>`.
 
 ```bash
 cd "Andrew F Sullivan/site"

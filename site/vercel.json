@@ -1,3 +1,69 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/the-marigold",
+      "destination": "/books/the-marigold",
+      "permanent": true
+    },
+    {
+      "source": "/the-handyman-method",
+      "destination": "/books/the-handyman-method",
+      "permanent": true
+    },
+    {
+      "source": "/waste",
+      "destination": "/books/waste",
+      "permanent": true
+    },
+    {
+      "source": "/all-we-want-is-everything",
+      "destination": "/books/all-we-want-is-everything",
+      "permanent": true
+    },
+    {
+      "source": "/earth-filled-with-blood",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/books/earth-filled-with-blood",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/books",
+      "destination": "/#books",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#bio",
+      "permanent": true
+    },
+    {
+      "source": "/bio",
+      "destination": "/#bio",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/press",
+      "destination": "/clippings",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
 }

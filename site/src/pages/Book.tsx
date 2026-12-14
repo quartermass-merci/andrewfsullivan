@@ -119,7 +119,10 @@ export default function Book() {
   ).current;
 
   useEffect(() => {
-    if (book) document.title = `${book.title} · Andrew F. Sullivan`;
+    if (book)
+      document.title = `${book.title} by Andrew F. Sullivan${
+        book.coAuthor ? ` and ${book.coAuthor}` : ''
+      }`;
   }, [book]);
 
   // The banner loops slow — a breathing creep (0.375× = 25% slower again).

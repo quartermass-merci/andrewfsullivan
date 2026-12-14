@@ -264,10 +264,6 @@
   max-width: 64ch;
 }
 
-.book--scrawl .book__order {
-  border-top-color: var(--bk-accent2);
-}
-
 .book__order-kicker {
   margin-bottom: 0.1rem;
 }
