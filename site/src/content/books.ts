@@ -18,6 +18,9 @@ export type BookTheme = {
   accent: string; // primary cover colour
   accent2: string; // secondary cover colour
   muted: string; // de-emphasised text
+  /** Lighter tint of the accent for text, where the accent itself reads
+   *  under 4.5:1 on the page. Shapes and frames keep the accent. */
+  accentText?: string;
   titleStyle: 'stack' | 'glow' | 'scrawl' | 'banner'; // per-cover title treatment
   bandFocus: string; // object-position for the full-bleed cover band divider
 };
@@ -285,6 +288,7 @@ export const books: Book[] = [
       bg: '#141519',
       ink: '#e9ebef',
       accent: '#c1141d',
+      accentText: '#d7666c',
       accent2: '#b9bfc7',
       muted: '#878d96',
       titleStyle: 'glow',
@@ -554,6 +558,7 @@ export const books: Book[] = [
       bg: '#131110',
       ink: '#ece2cf',
       accent: '#de3a31',
+      accentText: '#e5615a',
       accent2: '#9b948a',
       muted: '#8d867c',
       titleStyle: 'banner',

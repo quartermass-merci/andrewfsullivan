@@ -3,14 +3,26 @@ import { Link, useLocation } from 'react-router-dom';
 export default function Nav() {
   const { pathname } = useLocation();
   const onHome = pathname === '/';
+  const inBooks = pathname.startsWith('/books/');
+  const onClippings = pathname === '/clippings';
 
   // Books and Bio live on the homepage; Contact (the footer) exists on
   // every page, so it always scrolls locally.
-  const A = ({ hash, children }: { hash: string; children: string }) =>
+  const A = ({
+    hash,
+    current,
+    children,
+  }: {
+    hash: string;
+    current?: 'true';
+    children: string;
+  }) =>
     onHome ? (
-      <a href={`#${hash}`}>{children}</a>
+      <a href={`#${hash}`} aria-current={current}>
+        {children}
+      </a>
     ) : (
-      <Link to={`/#${hash}`} viewTransition>
+      <Link to={`/#${hash}`} viewTransition aria-current={current}>
         {children}
       </Link>
     );
@@ -26,9 +38,16 @@ export default function Nav() {
         />
       </Link>
       <nav className="nav__links" aria-label="Site">
-        <A hash="books">Books</A>
+        {/* the current section keeps its underline */}
+        <A hash="books" current={inBooks ? 'true' : undefined}>
+          Books
+        </A>
         <A hash="bio">Bio</A>
-        <Link to="/clippings" viewTransition>
+        <Link
+          to="/clippings"
+          viewTransition
+          aria-current={onClippings ? 'page' : undefined}
+        >
           Clippings
         </Link>
         <a href="#contact">Contact</a>

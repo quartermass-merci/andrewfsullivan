@@ -56,7 +56,7 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="spot__text">
-                  <h3 className="spot__title display">{forthcoming.title}</h3>
+                  <h2 className="spot__title display">{forthcoming.title}</h2>
                   <p className="spot__facts">
                     {forthcoming.pubDate}. {forthcoming.publisher}.
                   </p>

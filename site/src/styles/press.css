@@ -110,12 +110,11 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.57rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #4c4234;
+  font-family: var(--font-wordmark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  color: #3f3628;
   margin-bottom: 0.6rem;
 }
 
@@ -133,7 +132,7 @@
   font-family: var(--font-body);
   font-weight: 600;
   font-size: clamp(1.04rem, 1.4vw, 1.28rem);
-  line-height: 1.2;
+  line-height: 1.25;
   color: #15100b;
 }
 
@@ -144,12 +143,10 @@
 .cut__meta {
   display: block;
   margin-top: 0.85rem;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 0.54rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #7c7058;
+  font-style: italic;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: #5e5442;
 }
 
 .cut__go {

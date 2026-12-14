@@ -66,16 +66,16 @@ function Wall({ cuttings, kind }: { cuttings: Cutting[]; kind: Kind }) {
             target="_blank"
             rel="noopener noreferrer"
             style={style}
-            aria-label={`${noun}: ${c.outlet} on ${c.book.title} — ${c.title}`}
+            aria-label={`${noun}, ${c.outlet}, on ${c.book.title}: ${c.title}`}
           >
             <span className="cut__paper">
               <span className="cut__tape" aria-hidden="true" />
               <span className="cut__outlet">{c.outlet}</span>
               <span className="cut__head">{c.title}</span>
               <span className="cut__meta">
-                {noun} · {c.book.title}
-                {c.date ? ` · ${c.date}` : ''}
-                <span className="cut__go" aria-hidden="true"> · read ↗</span>
+                {noun}, <em>{c.book.title}</em>
+                {c.date ? `, ${c.date}` : ''}
+                <span className="cut__go" aria-hidden="true"> ↗</span>
               </span>
             </span>
           </a>

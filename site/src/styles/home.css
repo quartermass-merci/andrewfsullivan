@@ -205,7 +205,7 @@
 }
 
 .spot__blurb em {
-  color: var(--bk-accent, var(--red));
+  color: var(--bk-accent-text, var(--bk-accent, var(--red)));
 }
 
 /* The way in: an italic Didone cue at reading size, no tracked caps */
@@ -218,7 +218,7 @@
   font-style: italic;
   font-weight: 500;
   font-size: clamp(1.1rem, 1.4vw, 1.25rem);
-  color: var(--bk-accent, var(--red));
+  color: var(--bk-accent-text, var(--bk-accent, var(--red)));
 }
 
 .spot__enter-arrow {
@@ -364,8 +364,13 @@
 }
 
 .bio__text em {
-  color: var(--yellow);
   font-style: italic;
+}
+
+/* Yellow marks a link (the linked book titles); unlinked emphasis such as
+   "Globe & Mail" stays in ink so it never looks clickable */
+.bio__text a em {
+  color: var(--yellow);
 }
 
 /* Bio links: a thin rule under the linked book or award, cleared on hover */

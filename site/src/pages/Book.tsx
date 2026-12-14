@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, useCallback, type CSSProperties } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import Nav from '../components/Nav';
 import AnimatedFooter from '../components/AnimatedFooter';
 import Reveal from '../components/Reveal';
+import NotFound from './NotFound';
 import { books, getBook, type Book as BookData } from '../content/books';
 import { italicsToHtml } from '../content/site';
 
@@ -92,7 +93,7 @@ function Lightbox({
         </span>
         <figcaption>
           <strong>{item.artist}</strong>
-          {item.title} · {index + 1} / {gallery.length}
+          {item.title}, {index + 1} of {gallery.length}
         </figcaption>
       </figure>
 
@@ -191,7 +192,7 @@ export default function Book() {
     [book]
   );
 
-  if (!book) return <Navigate to="/" replace />;
+  if (!book) return <NotFound />;
 
   const { theme } = book;
   const [featured, ...wall] = book.quotes;
@@ -202,6 +203,7 @@ export default function Book() {
     '--bk-ink': theme.ink,
     '--bk-accent': theme.accent,
     '--bk-accent2': theme.accent2,
+    '--bk-accent-text': theme.accentText ?? theme.accent,
     '--bk-muted': theme.muted,
     '--nav-bg': theme.bg,
     '--nav-accent': theme.accent,
@@ -424,6 +426,7 @@ export default function Book() {
               {
                 '--bk-accent': next.theme.accent,
                 '--bk-accent2': next.theme.accent2,
+                '--bk-accent-text': next.theme.accentText ?? next.theme.accent,
                 '--bk-ink': next.theme.ink,
                 '--bk-bg': next.theme.bg,
                 '--bk-muted': next.theme.muted,

@@ -180,7 +180,9 @@
    universal fallback; initial-letter does the clean sink where supported. */
 .book__synopsis p:first-child::first-letter {
   font-family: var(--font-wordmark);
-  font-weight: 700;
+  /* 500, not 700: at 700 the Didone stem is so heavy that an "I" reads as
+     a bar between two hairlines */
+  font-weight: 500;
   font-style: normal; /* upright even when the first word is an italic title */
   color: var(--bk-accent);
   float: left;
@@ -202,7 +204,10 @@
 
 /* Per-world flourish on the initial */
 .book--stack .book__synopsis p:first-child::first-letter {
-  text-shadow: 0.04em 0.035em 0 color-mix(in srgb, var(--bk-accent2) 85%, transparent);
+  /* The Marigold opens on "I": in magenta with a gold off-print it read as
+     a coloured bar, so this initial is flat and in ink */
+  color: var(--bk-ink);
+  text-shadow: none;
 }
 
 .book--glow .book__synopsis p:first-child::first-letter {
@@ -219,7 +224,7 @@
 }
 
 .book__synopsis em {
-  color: var(--bk-accent);
+  color: var(--bk-accent-text, var(--bk-accent));
 }
 
 /* Small heads for the honours and order blocks: an italic Didone line at
@@ -310,7 +315,7 @@
 }
 
 .book__order-line a {
-  font-weight: 600;
+  font-weight: 400;
   color: var(--bk-ink);
   white-space: nowrap;
   border-bottom: 1px solid color-mix(in srgb, var(--bk-ink) 28%, transparent);
@@ -432,7 +437,7 @@
 }
 
 .book__press-feature em {
-  color: var(--bk-accent);
+  color: var(--bk-accent-text, var(--bk-accent));
 }
 
 .book__press-feature cite {
@@ -502,7 +507,7 @@
 }
 
 .press-note__quote em {
-  color: var(--bk-accent);
+  color: var(--bk-accent-text, var(--bk-accent));
 }
 
 .book--scrawl .press-note__quote em {
@@ -769,13 +774,13 @@
   font-family: var(--font-body);
   font-size: clamp(1.7rem, 4vw, 2.8rem);
   line-height: 1;
-  color: var(--bk-accent);
+  color: var(--bk-accent-text, var(--bk-accent));
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .book__next a:hover .book__next-title,
 .book__next a:focus-visible .book__next-title {
-  color: var(--bk-accent);
+  color: var(--bk-accent-text, var(--bk-accent));
   transform: translateX(6px);
 }
 

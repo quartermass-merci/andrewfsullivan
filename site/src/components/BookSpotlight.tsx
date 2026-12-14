@@ -27,6 +27,7 @@ export default function BookSpotlight({
     '--bk-ink': theme.ink,
     '--bk-accent': theme.accent,
     '--bk-accent2': theme.accent2,
+    '--bk-accent-text': theme.accentText ?? theme.accent,
   } as CSSProperties;
 
   return (
@@ -50,7 +51,7 @@ export default function BookSpotlight({
       </div>
 
       <div className="spot__text">
-        <h3 className="spot__title display">
+        <h2 className="spot__title display">
           {theme.titleStyle === 'scrawl'
             ? book.displayTitle.split('').map((ch, i) => (
                 <span className="ch" key={i}>
@@ -58,7 +59,7 @@ export default function BookSpotlight({
                 </span>
               ))
             : book.displayTitle}
-        </h3>
+        </h2>
 
         {/* Plain facts under the title; no eyebrow above it */}
         <p className="spot__facts">

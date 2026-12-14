@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Book from './pages/Book';
 import Clippings from './pages/Clippings';
+import NotFound from './pages/NotFound';
 import ShadowField from './components/ShadowField';
 
 /** Scroll to top on route change; honour in-page #hash targets. */
@@ -32,7 +33,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/books/:slug" element={<Book />} />
         <Route path="/clippings" element={<Clippings />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );
