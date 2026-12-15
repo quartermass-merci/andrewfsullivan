@@ -431,14 +431,13 @@ export default function Book() {
           >
             <Link to={`/books/${next.slug}`} viewTransition>
               <span className="book__next-label">Next book</span>
-              <span className="book__next-title display">
-                {next.theme.titleStyle === 'scrawl'
-                  ? next.title.split('').map((ch, i) => (
-                      <span className="ch" key={i}>
-                        {ch}
-                      </span>
-                    ))
-                  : next.title}
+              {/* the next book's own jacket lettering (PK, Dec 2026) */}
+              <span className="book__next-title">
+                <TitleArt
+                  art={next.titleArt}
+                  alt={next.title}
+                  sizes="(min-width: 900px) 420px, 80vw"
+                />
               </span>
             </Link>
           </nav>
