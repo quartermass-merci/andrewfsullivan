@@ -143,8 +143,12 @@
     flex: 0 0 27%;
   }
 
+  /* The text column is as wide as the copy (40rem), not the leftover
+     space, so every cover sits the same gap from its text whichever side
+     it is on (PK, Dec 2026). */
   .spot__text {
-    flex: 1;
+    flex: 0 1 40rem;
+    min-width: 0;
   }
 }
 
@@ -193,7 +197,7 @@
 .spot__title .title-art {
   display: block;
   /* 25% down from the first spotlights (PK, Dec 2026) */
-  width: min(75%, calc(var(--title-k, 1.4) * clamp(150px, 23.25vw, 360px)));
+  width: min(100%, calc(var(--title-k, 1.4) * clamp(150px, 23.25vw, 360px)));
   height: auto;
 }
 
@@ -201,7 +205,7 @@
   margin-top: clamp(1rem, 2.5vh, 1.6rem);
   font-size: clamp(1.15rem, 1.35vw, 1.28rem);
   line-height: 1.58;
-  max-width: 54ch;
+  max-width: 64ch;
   color: var(--bk-ink, var(--ink));
   /* a hair of air so a comma after an italic title (AWWE opens on its own
      italicised name) doesn't collide into the next word */
