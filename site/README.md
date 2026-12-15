@@ -53,7 +53,7 @@ site/
     content/books.ts      — per-book content + themes + loglines + bandVideo (verbatim)
     content/press.ts      — interviews + podcasts per book (verbatim, scraped)
     components/           — Nav, AnimatedFooter, ShadowField, Reveal,
-                            BookSpotlight (homepage spotlights), ClippingsList (clippings columns)
+                            BookSpotlight (homepage spotlights), ClippingsList (clippings columns), TitleArt (jacket title lettering)
     pages/Home.tsx        — hero, book spotlights, bio, contact
     pages/Book.tsx        — themed book-world template (band video lives here)
     pages/Clippings.tsx   — interviews + podcasts grid

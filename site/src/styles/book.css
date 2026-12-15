@@ -47,10 +47,17 @@
   padding-bottom: clamp(2rem, 5vh, 3.5rem);
 }
 
+/* The title is the jacket's own lettering (TitleArt). Each image is sized
+   by the square root of its aspect ratio (--title-k) against one base, so
+   wide and square titles carry the same weight. */
 .book__title {
-  font-size: clamp(2.8rem, 9.5vw, 8rem);
-  color: var(--bk-ink);
-  white-space: pre-line;
+  line-height: 0;
+}
+
+.book__title .title-art {
+  display: block;
+  width: min(100%, calc(var(--title-k, 1.4) * clamp(190px, 31vw, 450px)));
+  height: auto;
 }
 
 /* Imprint line, set like the copyright page inside the book: one line of
@@ -64,64 +71,6 @@
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.4;
   color: color-mix(in srgb, var(--bk-ink) 80%, var(--bk-muted));
-}
-
-/* The Marigold: stacked tower of words, magenta off-print, gold root rule */
-.book--stack .book__title {
-  line-height: 0.88;
-  text-shadow:
-    0.04em 0.035em 0 color-mix(in srgb, var(--bk-accent) 75%, transparent);
-}
-
-/* The Handyman Method: fog letters lit from below by something red */
-.book--glow .book__title {
-  letter-spacing: 0.14em;
-  line-height: 1.04;
-  font-weight: 700;
-  color: var(--bk-accent2);
-  text-shadow:
-    0 0 18px color-mix(in srgb, var(--bk-accent) 55%, transparent),
-    0 14px 42px color-mix(in srgb, var(--bk-accent) 38%, transparent);
-}
-
-/* WASTE: scrawled — each letter set slightly off-true */
-.book--scrawl .book__title {
-  font-size: clamp(4rem, 17vw, 15rem);
-  letter-spacing: 0.04em;
-}
-
-.book--scrawl .book__title .ch {
-  display: inline-block;
-}
-
-.book--scrawl .book__title .ch:nth-child(odd) {
-  transform: rotate(-2.4deg) translateY(0.02em);
-}
-
-.book--scrawl .book__title .ch:nth-child(even) {
-  transform: rotate(1.8deg) translateY(-0.025em);
-}
-
-.book--scrawl .book__title .ch:nth-child(3) {
-  transform: rotate(-1.2deg) translateY(0.045em) scale(1.04);
-}
-
-/* All We Want is Everything: the red hex banner from the jacket */
-.book--banner .book__title {
-  font-size: clamp(1.9rem, 5.2vw, 4.4rem);
-  background: var(--bk-accent);
-  color: var(--bk-bg);
-  display: inline-block;
-  padding: 0.5em 1.4em;
-  clip-path: polygon(
-    1.2em 0%,
-    calc(100% - 1.2em) 0%,
-    100% 50%,
-    calc(100% - 1.2em) 100%,
-    1.2em 100%,
-    0% 50%
-  );
-  line-height: 1.05;
 }
 
 /* ----------------------------------------------------------------

@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import Nav from '../components/Nav';
 import AnimatedFooter from '../components/AnimatedFooter';
 import Reveal from '../components/Reveal';
-import BookSpotlight from '../components/BookSpotlight';
+import BookSpotlight, { SPOT_TITLE_SIZES } from '../components/BookSpotlight';
+import TitleArt from '../components/TitleArt';
 import { author, italicsToHtml } from '../content/site';
 import { books, forthcoming } from '../content/books';
 
@@ -56,7 +57,14 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="spot__text">
-                  <h2 className="spot__title display">{forthcoming.title}</h2>
+                  <h2 className="spot__title">
+                    <TitleArt
+                      art={forthcoming.titleArt}
+                      alt={forthcoming.title}
+                      sizes={SPOT_TITLE_SIZES}
+                      eager
+                    />
+                  </h2>
                   <p className="spot__facts">
                     {forthcoming.pubDate}. {forthcoming.publisher}.
                   </p>

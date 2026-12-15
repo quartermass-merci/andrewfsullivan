@@ -8,6 +8,8 @@
 //   WASTE ............... night-snow black / scrawl white / sodium orange
 //   All We Want ......... b&w photo grey / hex-banner red / cream
 
+import type { TitleArtData } from '../components/TitleArt';
+
 export type Quote = { text: string; source: string };
 export type BuyLink = { label: string; href: string };
 export type BuyGroup = { label: string; links: BuyLink[] };
@@ -37,6 +39,9 @@ export type Book = {
   /** The homepage spotlight blurb — supplied verbatim by PK. */
   blurb: string;
   cover: string;
+  /** The title lettering from the jacket (PK, Dec 2026). Replaces the typed
+   *  title on the homepage spotlight and at the top of the book page. */
+  titleArt: TitleArtData;
   /**
    * Optional custom band art for the full-bleed divider strip.
    * Drop the file in public/images/bands/<slug>.jpg and set this path —
@@ -69,6 +74,7 @@ export const books: Book[] = [
     kind: 'Novel',
     blurb: `In a near-future Toronto buffeted by environmental chaos and unfettered development, an unsettling new lifeform begins to grow beneath the surface, feeding off the past. The Marigold, a gleaming Toronto condo tower, sits a half-empty promise: a stack of scuffed rental suites and undelivered amenities that crumbles around its residents as a mysterious sludge spreads slowly through it.`,
     cover: '/images/books/marigold/cover.webp',
+    titleArt: { src: '/images/titles/the-marigold', width: 2032, height: 1352 },
     bandVideo: '/video/bands/the-marigold.mp4',
     synopsis: [
       `In a near-future Toronto buffeted by environmental chaos and unfettered development, an unsettling new lifeform begins to grow beneath the surface, feeding off the past.`,
@@ -209,6 +215,7 @@ export const books: Book[] = [
     kind: 'Novel',
     blurb: `When a young family moves into an unfinished development community, cracks begin to emerge in both their new residence and their lives, as a mysterious online DIY instructor delivers dark subliminal suggestions about how to handle any problem around the house.`,
     cover: '/images/books/the-handyman-method.webp',
+    titleArt: { src: '/images/titles/the-handyman-method', width: 2066, height: 799 },
     bandVideo: '/video/bands/the-handyman-method.mp4',
     synopsis: [
       `When a young family moves into an unfinished development community, cracks begin to emerge in both their new residence and their lives, as a mysterious online DIY instructor delivers dark subliminal suggestions about how to handle any problem around the house. The trials of home improvement, destructive insecurities, and haunted house horror all collide in this thrilling story perfect for fans of Nick Cutter's bestsellers *The Troop* and *The Deep*.`,
@@ -306,6 +313,7 @@ export const books: Book[] = [
     kind: 'Novel',
     blurb: `Somewhere out there in the dark, a man is still looking for his lion. His name is Astor Crane, and he has never really understood forgiveness.`,
     cover: '/images/books/waste.webp',
+    titleArt: { src: '/images/titles/waste', width: 2165, height: 1625 },
     bandVideo: '/video/bands/waste.mp4',
     synopsis: [
       `A breakneck tour of a brokedown city littered with ruptured families, missing mothers, busted bowling alleys, and neon motels.`,
@@ -457,6 +465,7 @@ export const books: Book[] = [
     kind: 'Stories',
     blurb: `*All We Want is Everything*, Andrew F. Sullivan's exceptional debut collection of short stories, finds the misused and forgotten, the places in between, the borderlands on the edge of town where dead fields alternate with empty warehouses—places where men and women clutch tightly at whatever fragments remain.`,
     cover: '/images/books/all-we-want-is-everything.webp',
+    titleArt: { src: '/images/titles/all-we-want-is-everything', width: 1904, height: 417 },
     bandVideo: '/video/bands/all-we-want-is-everything.mp4',
     synopsis: [
       `*All We Want is Everything*, Andrew F. Sullivan's exceptional debut collection of short stories, finds the misused and forgotten, the places in between, the borderlands on the edge of town where dead fields alternate with empty warehouses—places where men and women clutch tightly at whatever fragments remain. Motels are packed with human cargo, while parole is just another state of being. Christmas dinners become battlegrounds; truck cabs and bathroom stalls transform into warped confessionals; and stories are told and retold, held out by people stumbling towards one another in the dark.`,
@@ -576,6 +585,7 @@ export const forthcoming = {
   pages: 368,
   isbn: '9781668242254',
   cover: '/images/books/earth-filled-with-blood.jpg',
+  titleArt: { src: '/images/titles/earth-filled-with-blood', width: 2097, height: 1062 } as TitleArtData,
   preorder:
     'https://www.simonandschuster.com/books/Earth-Filled-with-Blood/Andrew-F-Sullivan/9781668242254',
   // Publisher jacket copy, verbatim as supplied by PK.

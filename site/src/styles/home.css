@@ -186,11 +186,16 @@
   color: var(--ink-dim);
 }
 
+/* The jacket's own title lettering (TitleArt), sized like the book page
+   by the square root of its aspect ratio against one base. */
 .spot__title {
-  color: var(--bk-ink, var(--ink));
-  white-space: pre-line;
-  font-size: clamp(2.4rem, 6vw, 5rem);
-  line-height: 0.9;
+  line-height: 0;
+}
+
+.spot__title .title-art {
+  display: block;
+  width: min(100%, calc(var(--title-k, 1.4) * clamp(150px, 20vw, 300px)));
+  height: auto;
 }
 
 .spot__blurb {
@@ -229,58 +234,6 @@
 .spot:hover .spot__enter-arrow,
 .spot:focus-visible .spot__enter-arrow {
   transform: translateX(9px);
-}
-
-/* --- Per-book title treatments, echoing each book's own page --- */
-
-/* The Marigold: magenta off-print (gold dashed rule removed per PK) */
-.spot--stack .spot__title {
-  line-height: 0.88;
-  text-shadow: 0.04em 0.035em 0 color-mix(in srgb, var(--bk-accent) 80%, transparent);
-}
-
-/* The Handyman Method: fog letters lit from below by something red */
-.spot--glow .spot__title {
-  color: var(--bk-accent2);
-  letter-spacing: 0.06em;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--bk-accent) 55%, transparent),
-    0 12px 36px color-mix(in srgb, var(--bk-accent) 35%, transparent);
-}
-
-/* WASTE: scrawled, each letter off-true */
-.spot--scrawl .spot__title {
-  font-size: clamp(3rem, 9vw, 7rem);
-  letter-spacing: 0.03em;
-}
-
-.spot--scrawl .spot__title .ch {
-  display: inline-block;
-}
-
-.spot--scrawl .spot__title .ch:nth-child(odd) {
-  transform: rotate(-2.4deg) translateY(0.02em);
-}
-
-.spot--scrawl .spot__title .ch:nth-child(even) {
-  transform: rotate(1.8deg) translateY(-0.025em);
-}
-
-/* All We Want is Everything: the jacket's red hex banner */
-.spot--banner .spot__title {
-  font-size: clamp(1.6rem, 4vw, 3.4rem);
-  background: var(--bk-accent);
-  color: var(--bk-bg);
-  display: inline-block;
-  padding: 0.5em 1.3em;
-  line-height: 1.05;
-  clip-path: polygon(
-    1.2em 0%,
-    calc(100% - 1.2em) 0%,
-    100% 50%,
-    calc(100% - 1.2em) 100%,
-    1.2em 100%,
-    0% 50%
-  );
 }
 
 /* Forthcoming — not yet a destination, so it shows no click affordance */

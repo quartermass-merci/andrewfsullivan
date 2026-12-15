@@ -2,17 +2,21 @@ import { type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { italicsToHtml } from '../content/site';
 import type { Book } from '../content/books';
+import TitleArt from './TitleArt';
 
 /**
  * One book as a full-width spotlight on the homepage — the cover as a large
- * framed hero, the title set in that book's own page treatment (stack / glow /
- * scrawl / banner), a short blurb, and an Enter cue.
+ * framed hero, the title in the jacket's own lettering (TitleArt), a short
+ * blurb, and an Enter cue.
  *
  * Adapted from a hover-reactive "featured spotlight" component into this
  * site's flat-ink language: hard offset shadows instead of soft glows, the
  * accent rule grows on hover, the arrow steps. The cover keeps its
  * view-transition name so clicking still morphs it into the book page.
  */
+/** spotlight titles display up to ~650px wide */
+export const SPOT_TITLE_SIZES = '(min-width: 900px) 650px, 90vw';
+
 export default function BookSpotlight({
   book,
   index,
@@ -51,14 +55,9 @@ export default function BookSpotlight({
       </div>
 
       <div className="spot__text">
-        <h2 className="spot__title display">
-          {theme.titleStyle === 'scrawl'
-            ? book.displayTitle.split('').map((ch, i) => (
-                <span className="ch" key={i}>
-                  {ch}
-                </span>
-              ))
-            : book.displayTitle}
+        {/* The jacket's own title lettering, as supplied by PK */}
+        <h2 className="spot__title">
+          <TitleArt art={book.titleArt} alt={book.title} sizes={SPOT_TITLE_SIZES} />
         </h2>
 
         {/* Plain facts under the title; no eyebrow above it */}

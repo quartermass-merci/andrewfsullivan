@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal';
 import NotFound from './NotFound';
 import { books, getBook, type Book as BookData } from '../content/books';
 import { italicsToHtml } from '../content/site';
+import TitleArt from '../components/TitleArt';
 
 /** Render *italics* source strings as HTML (escaped first in italicsToHtml). */
 function Rich({ text, as: Tag = 'span' }: { text: string; as?: 'span' | 'p' | 'q' }) {
@@ -219,14 +220,14 @@ export default function Book() {
       <main>
         <div className="book__inner">
           <header className="book__head">
-            <h1 className="book__title display">
-              {theme.titleStyle === 'scrawl'
-                ? book.displayTitle.split('').map((ch, i) => (
-                    <span className="ch" key={i}>
-                      {ch}
-                    </span>
-                  ))
-                : book.displayTitle}
+            {/* The jacket's own title lettering, as supplied by PK */}
+            <h1 className="book__title">
+              <TitleArt
+                art={book.titleArt}
+                alt={book.title}
+                sizes="(min-width: 1100px) 1000px, 92vw"
+                eager
+              />
             </h1>
 
             {/* Imprint line, set like the copyright page:
