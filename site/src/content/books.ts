@@ -74,7 +74,7 @@ export const books: Book[] = [
     kind: 'Novel',
     blurb: `In a near-future Toronto buffeted by environmental chaos and unfettered development, an unsettling new lifeform begins to grow beneath the surface, feeding off the past. The Marigold, a gleaming Toronto condo tower, sits a half-empty promise: a stack of scuffed rental suites and undelivered amenities that crumbles around its residents as a mysterious sludge spreads slowly through it.`,
     cover: '/images/books/marigold/cover.webp',
-    titleArt: { src: '/images/titles/the-marigold', width: 2032, height: 1352 },
+    titleArt: { src: '/images/titles/the-marigold-slant', width: 1942, height: 1384 },
     bandVideo: '/video/bands/the-marigold.mp4',
     synopsis: [
       `In a near-future Toronto buffeted by environmental chaos and unfettered development, an unsettling new lifeform begins to grow beneath the surface, feeding off the past.`,
