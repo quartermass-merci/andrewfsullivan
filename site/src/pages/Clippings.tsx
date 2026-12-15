@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Nav from '../components/Nav';
 import AnimatedFooter from '../components/AnimatedFooter';
-import EvidenceWall from '../components/EvidenceWall';
+import ClippingsList from '../components/ClippingsList';
 
 export default function Clippings() {
   useEffect(() => {
@@ -13,11 +13,11 @@ export default function Clippings() {
       <Nav />
 
       <main className="press__main">
-        {/* No visible label — the wall speaks for itself; heading kept for AT */}
+        {/* No visible title (PK, Dec 2026); heading kept for screen readers */}
         <h1 className="sr-only">
-          Clippings — interviews &amp; podcast appearances
+          Interviews and podcast appearances
         </h1>
-        <EvidenceWall />
+        <ClippingsList />
       </main>
 
       <AnimatedFooter />
