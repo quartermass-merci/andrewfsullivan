@@ -2,7 +2,7 @@
 
 Single-direction build of Andrew F. Sullivan's author site, designed from the moodboard (`../Moodboard/1.jpg`): warm-black wall, white-framed paperback objects, the author's skull-and-wordmark logo as the hero. Type runs **Anton** (heavy condensed) for the section headlines, **Archivo Black** for book titles, and **Bodoni Moda** (the Didone matching his printed wordmark) for the menu, drop caps and accents — all via Google Fonts. **React 19 + Vite + TypeScript**, deploys to Vercel as an SPA.
 
-Signature behaviours: a site-wide **breathing shadow field** — a WebGL2 fragment shader (domain-warped masses on a deep breath cycle, cursor position/velocity reactive, accent ember per world, grain baked in; falls back to animated divs without WebGL2 and to static divs under reduced motion — `src/components/ShadowField.tsx`); a homepage of full-width **book spotlights** (cover + that book's title treatment + a logline + Enter cue — `src/components/BookSpotlight.tsx`); **enter-through-the-cover** View Transitions (the spotlight cover morphs into the book-page cover); loud **condensed section heads** (Anton, monochrome); full-bleed **cover bands** that play a slow-looping per-book **banner video** (transcoded from GIF, reduced-motion → static cover slice); a **clippings page** of interviews + podcasts as a card grid (`src/components/ClippingsGrid.tsx`); and the **animated wave footer** that doubles as contact (`src/components/AnimatedFooter.tsx`). All motion gates on `prefers-reduced-motion`.
+Signature behaviours: a site-wide **breathing shadow field** — a WebGL2 fragment shader (domain-warped masses on a deep breath cycle, cursor position/velocity reactive, accent ember per world, grain baked in; falls back to animated divs without WebGL2 and to static divs under reduced motion — `src/components/ShadowField.tsx`); a homepage of full-width **book spotlights** (cover + that book's title treatment + a logline + Enter cue — `src/components/BookSpotlight.tsx`); **enter-through-the-cover** View Transitions (the spotlight cover morphs into the book-page cover); loud **condensed section heads** (Anton, monochrome); full-bleed **cover bands** that play a slow-looping per-book **banner video** (transcoded from GIF, reduced-motion → static cover slice); a **clippings page** of interviews + podcasts in hairline-ruled columns like the book-page reviews (`src/components/ClippingsList.tsx`); and the **animated wave footer** that doubles as contact (`src/components/AnimatedFooter.tsx`). All motion gates on `prefers-reduced-motion`.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run preview  # serve the production build
 | `/books/the-handyman-method` | Fog grey / blood-red underglow |
 | `/books/waste` | Night black / scrawled snow-white title |
 | `/books/all-we-want-is-everything` | B&W / red hex-banner title from the jacket |
-| `/clippings` | Interviews + podcast appearances as a card grid (reviews stay on each book page) |
+| `/clippings` | Interviews + podcast appearances in review-style columns (reviews stay on each book page) |
 
 Every book page embeds its **synopsis, press quotes, awards, and order links — all verbatim from the current live site** (scraped 2026-06-11). *Earth Filled with Blood* appears on the wall as a typographic card (forthcoming Spring 2027, Gallery Books — the only facts the live site states).
 
@@ -53,7 +53,7 @@ site/
     content/books.ts      — per-book content + themes + loglines + bandVideo (verbatim)
     content/press.ts      — interviews + podcasts per book (verbatim, scraped)
     components/           — Nav, AnimatedFooter, ShadowField, Reveal,
-                            BookSpotlight (homepage spotlights), ClippingsGrid (card grid)
+                            BookSpotlight (homepage spotlights), ClippingsList (clippings columns)
     pages/Home.tsx        — hero, book spotlights, bio, contact
     pages/Book.tsx        — themed book-world template (band video lives here)
     pages/Clippings.tsx   — interviews + podcasts grid
