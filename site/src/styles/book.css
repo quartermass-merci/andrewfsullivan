@@ -45,6 +45,10 @@
 .book__head {
   padding-top: clamp(5.5rem, 14vh, 9rem);
   padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  /* the jacket lettering sits centred, the imprint line centred under it */
+  display: grid;
+  justify-items: center;
+  text-align: center;
 }
 
 /* The title is the jacket's own lettering (TitleArt). Each image is sized
@@ -56,6 +60,7 @@
 
 .book__title .title-art {
   display: block;
+  margin-inline: auto;
   width: min(100%, calc(var(--title-k, 1.4) * clamp(190px, 31vw, 450px)));
   height: auto;
 }
