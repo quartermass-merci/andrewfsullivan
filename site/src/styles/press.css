@@ -1,8 +1,8 @@
 /* ================================================================
    Clippings: interviews and podcast appearances, set like the review
    walls on each book page. Plain columns with hairline rules, no
-   containers. Outlet in the wordmark Didone, headline in the body
-   face, facts in italic beneath. No tracked caps, no dashes (PK, Dec
+   containers. Headline first, like a quote; outlet beneath in the
+   wordmark Didone; facts in muted italic after it. No tracked caps, no dashes (PK, Dec
    2026: no sticky notes, "like the book reviews").
    ================================================================ */
 
@@ -48,7 +48,7 @@
 
 .clist__link {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.45rem;
   text-decoration: none;
   color: var(--ink);
 }
@@ -58,18 +58,10 @@
   outline-offset: 6px;
 }
 
-.clist__outlet {
-  font-family: var(--font-wordmark);
-  font-weight: 500;
-  font-size: 1.12rem;
-  line-height: 1.2;
-  color: var(--ink);
-}
-
 .clist__title {
   font-family: var(--font-body);
-  font-size: 1.12rem;
-  line-height: 1.45;
+  font-size: 1.06rem;
+  line-height: 1.6;
   max-width: 46ch;
   text-wrap: pretty;
 }
@@ -81,11 +73,22 @@
   text-decoration-color: var(--bk-accent-text, var(--ink));
 }
 
+.clist__source {
+  font-family: var(--font-wordmark);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--ink) 88%, var(--ink-dim));
+}
+
+/* the facts after the outlet: muted body italic, like a reviewer's role */
 .clist__meta {
   font-family: var(--font-body);
   font-style: italic;
+  font-weight: 400;
   font-size: 0.92rem;
-  line-height: 1.4;
+  letter-spacing: 0;
   color: var(--ink-dim);
 }
 

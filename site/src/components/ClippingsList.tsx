@@ -5,8 +5,9 @@ import { interviews, podcasts, type PressGroupData } from '../content/press';
 /**
  * Interviews and podcast appearances, filed as two groups (interviews first).
  * Each entry links out. Set like the review walls on each book page: plain
- * columns with hairline rules, no containers. The outlet in the wordmark
- * Didone, the headline in the body face, the facts line in italic beneath.
+ * columns with hairline rules, no containers. The headline comes first, like
+ * a quote; beneath it the outlet in the wordmark Didone, then the facts in
+ * muted italic after a comma, like a reviewer's role.
  * No tracked caps, no dashes. This replaced the taped sticky-note wall
  * (EvidenceWall) on PK's note, Dec 2026.
  */
@@ -47,14 +48,17 @@ function Group({ entries, kind }: { entries: Entry[]; kind: Kind }) {
               } as CSSProperties
             }
           >
-            <span className="clist__outlet">{c.outlet}</span>
             <span className="clist__title">{c.title}</span>
-            <span className="clist__meta">
-              {noun}, <em>{c.book.title}</em>
-              {c.date ? `, ${c.date}` : ''}
-              <span className="clist__go" aria-hidden="true">
-                {' '}
-                ↗
+            <span className="clist__source">
+              {c.outlet}
+              <span className="clist__meta">
+                {`, ${noun}, `}
+                <em>{c.book.title}</em>
+                {c.date ? `, ${c.date}` : ''}
+                <span className="clist__go" aria-hidden="true">
+                  {' '}
+                  ↗
+                </span>
               </span>
             </span>
           </a>
