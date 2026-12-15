@@ -75,9 +75,6 @@ export default function Home() {
                     rel="noopener noreferrer"
                   >
                     <span className="spot__enter-label">Pre-order</span>
-                    <span className="spot__enter-arrow" aria-hidden="true">
-                      →
-                    </span>
                   </a>
                   {forthcoming.blurb.map((para) => (
                     <p

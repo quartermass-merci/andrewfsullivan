@@ -136,8 +136,9 @@
     flex-direction: row-reverse;
   }
 
+  /* the cover steps back so the jacket lettering leads (PK, Dec 2026) */
   .spot__media {
-    flex: 0 0 42%;
+    flex: 0 0 27%;
   }
 
   .spot__text {
@@ -148,21 +149,15 @@
 /* Cover — framed, natural ratio (never cropped), hard offset on hover */
 .spot__media {
   position: relative;
-  width: 100%;
-  max-width: 460px;
-  margin-inline: auto;
+  /* on phones the cover steps back too, so the lettering leads */
+  width: min(64%, 300px);
+  margin-inline: 0;
 }
 
 @media (min-width: 860px) {
   .spot__media {
-    max-width: none;
-    margin-inline: 0;
+    width: auto;
   }
-}
-
-.spot__media .framed {
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .spot__media .framed > img {
@@ -170,10 +165,11 @@
   height: auto;
 }
 
-.spot:hover .spot__media .framed,
-.spot:focus-visible .spot__media .framed {
-  transform: translate(-6px, -6px);
-  box-shadow: 12px 12px 0 var(--bk-accent, var(--red));
+.spot:hover .spot__enter-label,
+.spot:focus-visible .spot__enter-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 /* Text column: the title, then the plain facts beneath it in the wordmark
@@ -194,14 +190,14 @@
 
 .spot__title .title-art {
   display: block;
-  width: min(100%, calc(var(--title-k, 1.4) * clamp(150px, 20vw, 300px)));
+  width: min(100%, calc(var(--title-k, 1.4) * clamp(200px, 31vw, 480px)));
   height: auto;
 }
 
 .spot__blurb {
   margin-top: clamp(1rem, 2.5vh, 1.6rem);
-  font-size: clamp(1rem, 1.25vw, 1.18rem);
-  line-height: 1.55;
+  font-size: clamp(1.15rem, 1.35vw, 1.28rem);
+  line-height: 1.58;
   max-width: 54ch;
   color: var(--bk-ink, var(--ink));
   /* a hair of air so a comma after an italic title (AWWE opens on its own
@@ -226,31 +222,15 @@
   color: var(--bk-accent-text, var(--bk-accent, var(--red)));
 }
 
-.spot__enter-arrow {
-  font-size: 1.1em;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.spot:hover .spot__enter-arrow,
-.spot:focus-visible .spot__enter-arrow {
-  transform: translateX(9px);
-}
-
 /* Forthcoming — not yet a destination, so it shows no click affordance */
 .spot--forthcoming {
   cursor: default;
 }
 
-.spot--forthcoming:hover .spot__media .framed,
-.spot--forthcoming:focus-within .spot__media .framed {
-  transform: none;
-  box-shadow: none;
-}
-
 /* Book facts under the jacket copy, at reading size */
 .spot__meta {
   margin-top: clamp(1.2rem, 2.5vh, 1.6rem);
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--ink-dim);
 }
 
@@ -263,11 +243,6 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
-}
-
-.spot__preorder:hover .spot__enter-arrow,
-.spot__preorder:focus-visible .spot__enter-arrow {
-  transform: translateX(9px);
 }
 
 .spot__preorder:focus-visible {
@@ -302,7 +277,7 @@
 .bio__credit {
   margin-top: 0.7rem;
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--ink-dim);
 }
 

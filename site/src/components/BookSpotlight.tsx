@@ -74,9 +74,6 @@ export default function BookSpotlight({
 
         <span className="spot__enter">
           <span className="spot__enter-label">Enter</span>
-          <span className="spot__enter-arrow" aria-hidden="true">
-            →
-          </span>
         </span>
       </div>
     </Link>

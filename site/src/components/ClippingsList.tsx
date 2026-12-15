@@ -55,10 +55,6 @@ function Group({ entries, kind }: { entries: Entry[]; kind: Kind }) {
                 {`, ${noun}, `}
                 <em>{c.book.title}</em>
                 {c.date ? `, ${c.date}` : ''}
-                <span className="clist__go" aria-hidden="true">
-                  {' '}
-                  ↗
-                </span>
               </span>
             </span>
           </a>

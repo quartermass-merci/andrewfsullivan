@@ -43,12 +43,59 @@
    ---------------------------------------------------------------- */
 
 .book__head {
-  padding-top: clamp(5.5rem, 14vh, 9rem);
-  padding-bottom: clamp(2rem, 5vh, 3.5rem);
-  /* the jacket lettering sits centred, the imprint line centred under it */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
+  align-content: center;
   justify-items: center;
+  gap: clamp(1rem, 2.6vh, 1.6rem);
+  min-height: clamp(460px, 86svh, 940px);
+  padding: clamp(6rem, 14vh, 9rem) var(--gutter) clamp(3rem, 8vh, 5rem);
   text-align: center;
+}
+
+/* The band loop behind the lettering: darkened and slightly desaturated so
+   each jacket's own colours read on top of it, fading into the page below. */
+.book__head-band {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bk-bg);
+}
+
+.book__head-band img,
+.book__head-band video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.38) saturate(0.8);
+}
+
+.book__head-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bk-bg) 55%, transparent) 0%,
+    color-mix(in srgb, var(--bk-bg) 25%, transparent) 45%,
+    color-mix(in srgb, var(--bk-bg) 70%, transparent) 78%,
+    var(--bk-bg) 100%
+  );
+}
+
+/* The static fallback drifts slowly; the video carries its own slow loop */
+@media (prefers-reduced-motion: no-preference) {
+  .book__head-band img {
+    animation: band-breathe 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes band-breathe {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.09); }
+  }
 }
 
 /* The title is the jacket's own lettering (TitleArt). Each image is sized
@@ -61,7 +108,7 @@
 .book__title .title-art {
   display: block;
   margin-inline: auto;
-  width: min(100%, calc(var(--title-k, 1.4) * clamp(190px, 31vw, 450px)));
+  width: min(94vw, calc(var(--title-k, 1.4) * clamp(230px, 38vw, 560px)));
   height: auto;
 }
 
@@ -69,8 +116,8 @@
    the wordmark Didone at reading size, sentence case, plain punctuation.
    No red rule, no lozenges, no tracked caps (PK, Dec 2026). */
 .book__imprint {
-  margin-top: clamp(1.1rem, 2.6vh, 1.6rem);
-  max-width: 48ch;
+  max-width: 60ch;
+  text-wrap: balance;
   font-family: var(--font-wordmark);
   font-weight: 400;
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
@@ -90,7 +137,7 @@
 
 @media (min-width: 900px) {
   .book__body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     align-items: start;
   }
 }
@@ -108,15 +155,11 @@
   }
 }
 
-.book__cover .framed {
-  box-shadow: 9px 9px 0 var(--bk-accent);
-}
-
 .book__synopsis {
   display: grid;
   gap: 1.1rem;
-  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
-  line-height: 1.62;
+  font-size: clamp(1.18rem, 1.5vw, 1.35rem);
+  line-height: 1.6;
   max-width: 62ch;
   /* opens the spaces a hair so a comma after an italic title (AWWE opens
      "*All We Want is Everything*, Andrew…") doesn't read as one word */
@@ -211,7 +254,7 @@
 
 /* Each prize on its own line at reading size, as written */
 .book__honor {
-  font-size: 1rem;
+  font-size: 1.12rem;
   line-height: 1.45;
   color: var(--bk-ink);
 }
@@ -238,7 +281,7 @@
   grid-template-columns: minmax(6.5rem, max-content) 1fr;
   gap: 0.3rem 1.5rem;
   align-items: baseline;
-  font-size: 1.04rem;
+  font-size: 1.12rem;
   line-height: 1.75;
 }
 
@@ -256,14 +299,14 @@
 
 .book__order-label {
   font-style: italic;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--bk-muted);
   margin: 0;
 }
 
 /* The ISBN moved here from under the title, beside the places to buy */
 .book__isbn {
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--bk-muted);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -306,52 +349,6 @@
    blurred, desaturated and screen-blended at low opacity, its edges masked
    into the surrounding ink so it reads as "something alive underneath" rather
    than a video. PK: narrow it, filter it, keep the motion subtle. */
-.book__band {
-  height: clamp(110px, 18vh, 180px);
-  background: var(--bk-bg);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 14%,
-    #000 86%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 14%,
-    #000 86%,
-    transparent
-  );
-}
-
-.book__band img,
-.book__band video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.58;
-  filter: blur(1.6px) saturate(0.72) contrast(1.08);
-  mix-blend-mode: screen;
-}
-
-/* The static fallback drifts slowly; the video carries its own slow loop */
-@media (prefers-reduced-motion: no-preference) {
-  .book__band img {
-    animation: band-breathe 20s ease-in-out infinite alternate;
-  }
-
-  @keyframes band-breathe {
-    from { transform: scale(1.02); }
-    to { transform: scale(1.09); }
-  }
-}
-
-/* The band's scroll-reactive aperture (open at centre → slit as you pass) is
-   driven from Book.tsx (clip-path via rAF) so it works in every browser. */
-
 /* ----------------------------------------------------------------
    Press — a wall of type, not a card grid
    ---------------------------------------------------------------- */
@@ -374,7 +371,7 @@
    No oversized accent glyph, no dash, no tracked caps (PK, Dec 2026). */
 .book__press-feature {
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.7rem, 4vw, 3.3rem);
   line-height: 1.2;
   letter-spacing: -0.005em;
@@ -455,7 +452,7 @@
 }
 
 .press-note__quote {
-  font-size: 1.06rem;
+  font-size: 1.18rem;
   line-height: 1.6;
   max-width: 46ch;
 }
@@ -472,7 +469,7 @@
   margin-top: 0.45rem;
   font-family: var(--font-wordmark);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.05rem;
   line-height: 1.4;
   letter-spacing: 0.01em;
   color: color-mix(in srgb, var(--bk-ink) 88%, var(--bk-muted));
@@ -488,7 +485,7 @@
   font-family: var(--font-body);
   font-style: italic;
   font-weight: 400;
-  font-size: 0.92rem;
+  font-size: 1rem;
   letter-spacing: 0;
   color: var(--bk-muted);
 }
@@ -549,7 +546,7 @@
 .book__art-strip figcaption {
   margin-top: 0.8rem;
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.35;
   color: var(--bk-muted);
 }
@@ -612,7 +609,7 @@
   margin-top: 0.8rem;
   text-align: center;
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--bk-muted);
 }
 
@@ -680,7 +677,6 @@
 
 .book__teaser .framed {
   padding: var(--frame-w);
-  box-shadow: 14px 14px 0 var(--bk-accent);
 }
 
 .book__teaser video {
@@ -724,36 +720,10 @@
   transition: color 0.2s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.book__next-arrow {
-  font-family: var(--font-body);
-  font-size: clamp(1.7rem, 4vw, 2.8rem);
-  line-height: 1;
-  color: var(--bk-accent-text, var(--bk-accent));
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .book__next a:hover .book__next-title,
 .book__next a:focus-visible .book__next-title {
   color: var(--bk-accent-text, var(--bk-accent));
   transform: translateX(6px);
-}
-
-.book__next a:hover .book__next-arrow,
-.book__next a:focus-visible .book__next-arrow {
-  animation: none;
-  transform: translateX(14px);
-}
-
-/* an idle forward nudge invites the click; gated to motion-safe */
-@media (prefers-reduced-motion: no-preference) {
-  .book__next-arrow {
-    animation: next-nudge 2.2s ease-in-out infinite;
-  }
-
-  @keyframes next-nudge {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(5px); }
-  }
 }
 
 /* The handoff wears the NEXT book's world. Scoped to .book__next so it beats

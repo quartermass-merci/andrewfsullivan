@@ -24,7 +24,9 @@
 
   --font-display: 'Archivo Black', 'Futura', 'Arial Black', 'Century Gothic',
     sans-serif;
-  --font-body: 'Gill Sans', 'Gill Sans MT', 'Avenir', 'Trebuchet MS', sans-serif;
+  /* A shipped book serif with tall lowercase, so every visitor reads the
+     same face (PK, Dec 2026). Gill Sans was Mac-only and read small. */
+  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
   /* The author's wordmark is a high-contrast Didone — used for the menu,
      drop caps and masthead accents. */
   --font-wordmark: 'Bodoni Moda', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
@@ -52,8 +54,8 @@ body {
   background: var(--wall);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 19px;
+  line-height: 1.58;
   overflow-x: clip;
   /* Archivo Black ships one weight — never let the browser fake others */
   font-synthesis: none;
@@ -377,7 +379,7 @@ button:focus-visible {
   }
 
   .nav__links a {
-    font-size: 0.84rem;
+    font-size: 0.94rem;
     letter-spacing: 0.04em;
     padding-block: 0.5rem 0.55rem;
   }
@@ -476,7 +478,7 @@ button:focus-visible {
 
 .afoot__links small {
   color: var(--ink-dim);
-  font-size: 0.78em;
+  font-size: 0.86em;
 }
 
 .afoot__legal {
@@ -484,7 +486,7 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--ink-dim);
 }
 

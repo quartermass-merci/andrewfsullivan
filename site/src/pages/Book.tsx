@@ -132,10 +132,9 @@ export default function Book() {
     if (bandRef.current) bandRef.current.playbackRate = 0.375;
   }, [slug]);
 
-  // The band reacts to scroll: an aperture that opens as it nears the centre of
-  // the viewport and narrows to a slit as you scroll past it. JS-driven (via
-  // clip-path, no reflow) so it works in every browser, not only ones with
-  // view-timelines.
+  // The title card's loop closes like an aperture as you scroll away from it:
+  // fully open at the top of the page, a slit once the card has scrolled off.
+  // JS-driven (clip-path, no reflow) so it works in every browser.
   useEffect(() => {
     if (reduceMotion) return;
     const v = bandRef.current;
@@ -144,11 +143,7 @@ export default function Book() {
     const update = () => {
       raf = 0;
       const r = v.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const dist = Math.min(1, Math.abs(r.top + r.height / 2 - vh / 2) / (vh / 2));
-      // Open only near dead centre, then narrows fast to a slit — tracks the
-      // scroll closely, so it visibly closes in real time as you pass.
-      const t = Math.min(1, Math.max(0, dist - 0.05) / 0.6);
+      const t = Math.min(1, Math.max(0, -r.top / (r.height * 0.85)));
       v.style.clipPath = `inset(${(t * 48).toFixed(2)}% 0)`;
     };
     const onScroll = () => {
@@ -218,26 +213,51 @@ export default function Book() {
       <Nav />
 
       <main>
-        <div className="book__inner">
-          <header className="book__head">
-            {/* The jacket's own title lettering, as supplied by PK */}
-            <h1 className="book__title">
-              <TitleArt
-                art={book.titleArt}
-                alt={book.title}
-                sizes="(min-width: 1100px) 1000px, 92vw"
-                eager
+        {/* Title card (PK, Dec 2026): the book opens on its band loop, the
+            jacket lettering large over it, the imprint line beneath. The loop
+            used to divide the page mid-way; it now carries the opening. */}
+        <header className="book__head">
+          <div className="book__head-band" aria-hidden="true">
+            {book.bandVideo && !reduceMotion ? (
+              <video
+                ref={bandRef}
+                src={book.bandVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
               />
-            </h1>
+            ) : (
+              <img
+                src={book.band ?? book.cover}
+                alt=""
+                decoding="async"
+                style={{ objectPosition: book.band ? 'center' : theme.bandFocus }}
+              />
+            )}
+          </div>
 
-            {/* Imprint line, set like the copyright page:
-                "Novel, with Nick Cutter. Saga Press / Gallery Books…" */}
-            <p className="book__imprint">
-              {book.kind}
-              {book.coAuthor ? `, with ${book.coAuthor}` : ''}. {book.publisher}
-              {book.year ? `, ${book.year}` : ''}.
-            </p>
-          </header>
+          {/* The jacket's own title lettering, as supplied by PK */}
+          <h1 className="book__title">
+            <TitleArt
+              art={book.titleArt}
+              alt={book.title}
+              sizes="(min-width: 1300px) 1200px, 94vw"
+              eager
+            />
+          </h1>
+
+          {/* Imprint line, set like the copyright page:
+              "Novel, with Nick Cutter. Saga Press / Gallery Books…" */}
+          <p className="book__imprint">
+            {book.kind}
+            {book.coAuthor ? `, with ${book.coAuthor}` : ''}. {book.publisher}
+            {book.year ? `, ${book.year}` : ''}.
+          </p>
+        </header>
+
+        <div className="book__inner">
 
           <div className="book__body">
             <Reveal className="book__cover">
@@ -309,33 +329,8 @@ export default function Book() {
           </div>
         </div>
 
-        {/* Full-bleed divider strip. Custom band art when provided
-            (book.band, 2560×480 spec in the README); until then, a
-            slice of the jacket positioned by theme.bandFocus. */}
-        <div className="book__band" aria-hidden="true">
-          {book.bandVideo && !reduceMotion ? (
-            <video
-              ref={bandRef}
-              src={book.bandVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-            />
-          ) : (
-            <img
-              src={book.band ?? book.cover}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              style={{ objectPosition: book.band ? 'center' : theme.bandFocus }}
-            />
-          )}
-        </div>
-
         <div className="book__inner">
-          {/* Teaser sits above the press, straight off the band */}
+          {/* Teaser sits above the press */}
           {book.teaser && (
             <section className="book__teaser-block" aria-label="Teaser">
               <Reveal className="book__teaser">
@@ -444,9 +439,6 @@ export default function Book() {
                       </span>
                     ))
                   : next.title}
-              </span>
-              <span className="book__next-arrow" aria-hidden="true">
-                →
               </span>
             </Link>
           </nav>
