@@ -127,7 +127,9 @@
 @media (min-width: 860px) {
   .spot {
     flex-direction: row;
-    align-items: center;
+    /* the cover's top edge lines up with the top of the title lettering
+       (PK, Dec 2026); centring left long blurbs pushing the cover down */
+    align-items: flex-start;
     gap: clamp(2.5rem, 5vw, 5rem);
   }
 
